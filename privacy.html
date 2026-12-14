@@ -112,9 +112,18 @@ during application maintenance.</p>
 <p>The <code>maintain</code> command checks stored
 data and authorization validity.</p>
 
-<p>Regular execution of maintenance is required.
-Automatic maintenance scheduling has not yet been
-configured in the development version.</p>
+<p>Automatic daily maintenance is configured through
+Windows Task Scheduler and scheduled to run at 7 PM
+local time.</p>
+
+<p>If a scheduled execution is missed, maintenance
+is configured to run at the next available opportunity.
+Maintenance requires the computer to be running
+and the user to be signed in.</p>
+
+<p>The maintenance task has been successfully tested.
+Users can also initiate maintenance manually using
+the maintain command.</p>
 
 <h2>8. Data Deletion</h2>
 <p>Users can remove locally stored application
