@@ -16,6 +16,11 @@ body {
 }
 a { color: #90caf9; }
 h2 { margin-top: 32px; }
+code {
+    background: #252525;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
 footer { color: #aaaaaa; font-size: 14px; }
 </style>
 </head>
@@ -25,50 +30,162 @@ footer { color: #aaaaaa; font-size: 14px; }
 
 <h1>Privacy Policy</h1>
 <p>Music Video Playlist Manager</p>
+<p>Version 3.0 – Development Preview</p>
 <p>Last updated: December 14, 2026</p>
 
 <h2>1. Introduction</h2>
-<p>Music Video Playlist Manager is an independent, non-commercial Python application intended for personal use. It runs locally on the user's computer.</p>
+<p>Music Video Playlist Manager is an independent,
+non-commercial Python command-line application
+intended for personal use. It runs locally on
+the user's computer.</p>
 
 <h2>2. YouTube API Services</h2>
-<p>The application uses YouTube API Services to search for music videos, create playlists, and add existing YouTube videos to playlists.</p>
-<p>Google's Privacy Policy is available at:</p>
-<a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+<p>The application uses YouTube API Services to
+search for existing music videos, create playlists,
+check playlist contents, and add existing videos
+to authorized playlists.</p>
 
-<h2>3. Data Collection and Use</h2>
-<p>The application processes locally imported music titles and artist names, YouTube video identifiers, video titles, channel names, playlist identifiers, and processing progress.</p>
-<p>Google OAuth 2.0 tokens are stored locally for authorized API access. The application does not collect Google account passwords.</p>
+<p>Users should review the following policies:</p>
 
-<h2>4. Data Sharing</h2>
-<p>Search queries and authorized playlist requests are transmitted to Google through YouTube API Services. The application does not sell personal data or use it for advertising.</p>
+<ul>
+<li><a href="https://policies.google.com/privacy">
+Google Privacy Policy</a></li>
+<li><a href="https://www.youtube.com/t/terms">
+YouTube Terms of Service</a></li>
+<li><a href="terms.html">
+Application Terms of Service</a></li>
+</ul>
 
-<h2>5. Data Storage and Security</h2>
-<p>Application data is stored locally on the user's computer. Authorization credentials and tokens must not be shared or published.</p>
+<h2>3. Data Access and Collection</h2>
+<p>The application processes the following data:</p>
 
-<h2>6. Data Retention and Deletion</h2>
-<p>Users can delete locally stored application data, including progress files, backups, playlist state files, and authorization tokens.</p>
-<p>Deleting local application data does not delete playlists or other information stored on YouTube.</p>
-<p>The current development version requires manual data management. Automated expiration, refresh, and deletion mechanisms are under development.</p>
+<ul>
+<li>Imported song titles and artist names.</li>
+<li>YouTube video identifiers and titles.</li>
+<li>YouTube channel names and identifiers.</li>
+<li>Playlist identifiers and contents.</li>
+<li>Video links and selection results.</li>
+<li>Processing progress and verification timestamps.</li>
+<li>Google OAuth authorization tokens.</li>
+<li>Privacy policy acceptance records.</li>
+</ul>
 
-<h2>7. Revoking Access</h2>
-<p>Users can revoke the application's access to their Google account through the following page:</p>
-<a href="https://security.google.com/settings/security/permissions">Google Account Permissions</a>
-<p>After revoking access, users should delete locally stored authorization tokens and associated API data.</p>
+<p>The application does not collect Google account
+passwords or download YouTube video and audio content.</p>
 
-<h2>8. Advertising and Tracking</h2>
-<p>The application does not contain advertising, analytics trackers, or commercial tracking mechanisms.</p>
+<h2>4. Purpose of Data Processing</h2>
+<p>Data is processed to search for music videos,
+identify possible matches, preserve processing
+progress, prevent duplicate playlist entries,
+verify existing results, and manage playlists
+with the user's authorization.</p>
 
-<h2>9. Contact</h2>
-<p>Privacy-related questions can be directed to the developer through the GitHub repository:</p>
-<a href="https://github.com/iamdmisur/music-video-playlist-manager">GitHub Repository</a>
+<p>Automatic video classification is an application
+estimate and is not an official YouTube designation.</p>
 
-<h2>10. Policy Updates</h2>
-<p>This Privacy Policy may be updated to reflect changes in application functionality and applicable YouTube API requirements.</p>
+<h2>5. Data Sharing</h2>
+<p>Search queries and authorized API requests are
+transmitted to Google through YouTube API Services.</p>
+
+<p>The application has no independent backend server
+and does not sell personal data, share it with
+advertisers, or use it for commercial profiling.</p>
+
+<h2>6. Local Data Storage</h2>
+<p>Version 3.0 stores its operational data in a
+local application directory. On Windows, the default
+location is:</p>
+
+<p><code>%LOCALAPPDATA%\MusicVideoPlaylistManager</code></p>
+
+<p>Authorization tokens must not be shared,
+published, or included in public repositories.</p>
+
+<h2>7. Data Retention and Refresh</h2>
+<p>Version 3.0 is designed to refresh or remove
+stored YouTube API data within 30 calendar days.</p>
+
+<p>Previously selected videos become eligible for
+refresh after 25 days. Expired results are removed
+during application maintenance.</p>
+
+<p>The <code>maintain</code> command checks stored
+data and authorization validity.</p>
+
+<p>Regular execution of maintenance is required.
+Automatic maintenance scheduling has not yet been
+configured in the development version.</p>
+
+<h2>8. Data Deletion</h2>
+<p>Users can remove locally stored application
+results by running:</p>
+
+<p><code>python youtube_playlist_manager_auto_v3.py
+delete-data</code></p>
+
+<p>This command removes local processing results
+while retaining authorization for future use.</p>
+
+<p>Deleting local application data does not delete
+playlists or other content stored on YouTube.
+Users can manage or delete such content directly
+through YouTube.</p>
+
+<h2>9. Revoking Authorization</h2>
+<p>Users can revoke authorization and remove
+local application data by running:</p>
+
+<p><code>python youtube_playlist_manager_auto_v3.py
+revoke</code></p>
+
+<p>Users can also revoke access through:</p>
+
+<p><a href="https://security.google.com/settings/security/permissions">
+Google Account Security Permissions</a></p>
+
+<p>If automatic revocation cannot be completed,
+users are instructed to revoke access manually.</p>
+
+<p>Application maintenance checks authorization
+validity and removes associated local data when
+invalid authorization is detected.</p>
+
+<h2>10. User Consent and Control</h2>
+<p>Users must accept the Privacy Policy and Terms
+of Service before accessing API functionality.</p>
+
+<p>The application requests explicit confirmation
+before creating or modifying a YouTube playlist.</p>
+
+<h2>11. Advertising and Tracking</h2>
+<p>The application contains no advertising,
+commercial analytics, or tracking mechanisms.</p>
+
+<p>The informational website is hosted through
+GitHub Pages and may be subject to GitHub's
+own privacy practices.</p>
+
+<h2>12. Contact</h2>
+<p>Questions, complaints, and requests concerning
+privacy or data deletion can be submitted to
+the developer through GitHub Issues.</p>
+
+<p><a href="https://github.com/iamdmisur/music-video-playlist-manager/issues">
+Contact the Developer</a></p>
+
+<p>Do not include passwords, authorization tokens,
+or other confidential information in public issues.</p>
+
+<h2>13. Policy Updates</h2>
+<p>This policy may be updated as application
+functionality and YouTube API requirements evolve.</p>
 
 <hr>
+
 <footer>
 <p>Music Video Playlist Manager © 2026</p>
-<p>Independent application. Not affiliated with or endorsed by Google or YouTube.</p>
+<p>Independent application. Not affiliated with
+or endorsed by Google or YouTube.</p>
 </footer>
 
 </body>
